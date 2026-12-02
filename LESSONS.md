@@ -39,6 +39,17 @@ Antigravity headless runs abort on the first denied command (`git -C <dir> ...`,
 `echo`). Allow-list read-only tools explicitly, keep write-capable ones (`sort -o`, `awk`, `uniq`)
 out, run sandboxed, and verify `git status` of the repos afterwards.
 
+## Absorbed (version 1.1, 2026-12-02: user request after a long audit loop)
+
+### 2026-12-02 Audit rounds kept finding new items
+Research repo migration: one auditor needed four rounds, the other two. Later rounds raised items the
+earlier ones had not, items created by the previous fix (byte-budget squeezes, a command shortened
+until it no longer ran), and items from scope the worker added mid-audit (fixing subdirectory READMEs).
+A diverging pair of old rules bounced between worker and auditor until the user decided in one answer.
+-> stop rule: one full audit plus two re-checks per auditor, re-checks block only on lost rules, wrong
+facts or commands, red lines, or fix regressions; disputes and diverging rules go to the user at once;
+no scope added after the first audit.
+
 ## Absorbed (version 1, 2026-12-02: design session, Opus 5.5 + GPT-6.2 Astra + Gemini 4 Neon)
 
 ### 2026-12-02 Agents do not read long instruction files to the end
