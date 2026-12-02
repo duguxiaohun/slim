@@ -141,6 +141,12 @@ class SlimCheck(unittest.TestCase):
         self.sh("git add -A && git commit -qm w && git rm -q --cached docs/WRITING_RULES.md")
         self.assertIn("slim:keep block changed or removed", self.check()[1])
 
+    def test_unrelated_untracked_md_does_not_block_migration(self):
+        self.migrate()
+        self.write("notes/someone_elses_draft.md", "草稿\n")  # another session's file, not staged
+        code, out = self.check("--migrate", "--slim")
+        self.assertEqual(code, 0, out)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

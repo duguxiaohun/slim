@@ -7,6 +7,25 @@ evidence, suggested change. No private repo names, paths or host names.
 
 ## Open
 
+### 2026-12-02 Whitelist .gitignore swallowed .slim-protect
+Research repo with an allow-list .gitignore (`*` ignored, extensions re-included): `.slim-protect` was
+ignored, so the protection list would never reach the baseline commit. Fixed by hand with
+`!/.slim-protect`. Suggest: checker warns when `.slim-protect` exists but is ignored or untracked.
+
+### 2026-12-02 --migrate failed on another session's untracked draft, and could pass vacuously
+The "no unstaged/untracked .md" rule failed a correct migration because of an unrelated untracked
+file; relaxed to a warning, it then passed when nothing was staged at all. Now: unstaged changes in
+the migrated instruction files fail, other loose .md only warn (test added).
+
+### 2026-12-02 Worker size estimates are not measurements
+The worker model reported its new AGENTS.md as ~12.5 KB; `wc -c` gave 20,037 bytes. Three trimming
+passes were needed to reach 16,381. Suggest: the worker brief asks for `wc -c` output, not estimates.
+
+### 2026-12-02 Read-only agent sessions need a broad read-only command list
+Antigravity headless runs abort on the first denied command (`git -C <dir> ...`, pipes through `tr`,
+`echo`). Allow-list read-only tools explicitly, keep write-capable ones (`sort -o`, `awk`, `uniq`)
+out, run sandboxed, and verify `git status` of the repos afterwards.
+
 ## Absorbed (version 1, 2026-12-02: design session, Opus 5.5 + GPT-6.2 Astra + Gemini 4 Neon)
 
 ### 2026-12-02 Agents do not read long instruction files to the end

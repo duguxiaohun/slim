@@ -175,10 +175,14 @@ def main():
 
     # 3. lossless move of instruction files (migration only; everyday edits rewrite 'current state')
     if a.migrate:
+        sources = ["AGENTS.md", "CLAUDE.md", *a.source]
         loose = git_z("diff", "--name-only", "--", "*.md") + git_z("ls-files", "--others", "--exclude-standard", "*.md")
-        if loose:
-            fails.append(f"unstaged or untracked .md during --migrate: {loose[:4]}; git add the migration first")
-        fails += lossless(a.ref, ["AGENTS.md", "CLAUDE.md", *a.source])
+        unstaged_sources = [p for p in loose if p in sources]
+        if unstaged_sources:  # the check reads the index; an unstaged migration would pass vacuously
+            fails.append(f"unstaged changes in {unstaged_sources}: git add the migration, the check reads the index")
+        elif loose:
+            warns.append(f"unstaged or untracked .md outside this check: {loose[:4]}")
+        fails += lossless(a.ref, sources)
 
     # 4. budget and one source of truth for Claude and Codex
     agents, claude = read("AGENTS.md"), read("CLAUDE.md")
