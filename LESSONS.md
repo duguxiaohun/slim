@@ -7,6 +7,19 @@ evidence, suggested change. No private repo names, paths or host names.
 
 ## Open
 
+### 2026-12-02 The worker's first draft lost ~25 rules; the two auditors found different ones
+Research repo, 411 KB AGENTS.md -> 15.5 KB. The worker (one pass over the whole file) dropped many
+rules buried in dated entries and overstated two results (widened a "no effect" claim from one line
+of work to all; removed a "main scenario and noise only" qualifier). Auditor A and auditor B each
+found items the other missed; three audit rounds to sign-off. Suggest: worker brief demands, per
+kept rule, the source line and a verbatim fragment; never skip the second auditor.
+
+### 2026-12-02 A topic doc absorbs what the root cannot hold
+Domain rules (method constraints, gates, experiment lessons, paused-line decisions) did not fit in
+16 KiB. A topic doc read on a trigger ("before changing <dirs> or designing experiments"), each rule
+citing its old line, kept the root at 15.5 KB. Fresh Codex and Claude sessions then quoted the
+push rule, writing bans, history location and trigger correctly without opening files.
+
 ### 2026-12-02 Whitelist .gitignore swallowed .slim-protect
 Research repo with an allow-list .gitignore (`*` ignored, extensions re-included): `.slim-protect` was
 ignored, so the protection list would never reach the baseline commit. Fixed by hand with
