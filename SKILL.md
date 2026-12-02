@@ -3,7 +3,7 @@ name: slim
 description: Audit and shrink a repository's instruction files (AGENTS.md/CLAUDE.md), docs and code without losing a rule or breaking a workflow, and self-review a diff for bloat. Use when the user says slim, 减重, 精简, 瘦身, bloat, too much code or md, clean up AGENTS.md/CLAUDE.md, or when a change grew the repo a lot. Modes - audit (default, read-only), docs, code, diff, evolve (improve this skill from its lessons).
 ---
 
-# slim  (version 1.1, 2026-12-02)
+# slim  (version 1.2, 2026-12-02)
 
 Goal: less for the next agent to read, with every rule and every working path kept. Line count is
 not the goal. Finding nothing safe to cut is a valid result.
@@ -56,11 +56,11 @@ This directory is a clone of github.com/duguxiaohun/slim; `LESSONS.md` holds wha
   Diverging old rules, or a finding the worker disputes with evidence, go to the user at once. Still
   unsigned after the second re-check: stop editing, give the user the open items with both sides'
   evidence. Add no scope after the first audit unless the user asks.
-- Models, unless the user names others: Claude Opus = Opus 5.5 at effort high; Neon = Gemini 4 Neon
-  high; Astra = GPT-6.2 Astra at reasoning high. Neon has the most quota: by default Neon works and
-  Astra or Opus audits; a migration of instruction files gets both Astra and Opus as auditors. If
-  quota is short, two fresh Neon sessions (one read-only), or Antigravity `/swarm` with a verifier.
-  How to invoke each: the user-level `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`.
+- Models, unless the user names others: Carbon = Gemini 4 Carbon medium; Neon = Gemini 4 Neon high;
+  Astra = GPT-6.2 Astra at reasoning high (Claude Opus 5.5 high only when asked, to save quota).
+  By default Neon works and Astra or Carbon audits; an instruction-file migration gets both Astra
+  and Carbon as auditors. If quota is short, two fresh Neon/Carbon sessions (one read-only), or
+  `/swarm` with a verifier. How to invoke each: `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`.
 
 ## Start (every mode)
 
@@ -135,7 +135,7 @@ push this skill repo.
 
 ## evolve (only when the user asks)
 
-1. Opus 5.5 high, Neon high and Astra 6.2 high, each in a fresh session, read this file, the
+1. Carbon medium, Neon high and Astra 6.2 high, each in a fresh session, read this file, the
    scripts, the open lessons and the skill repo's log, and propose changes independently, each tied
    to a lesson or other evidence.
 2. Each reviews the others' proposals with reasons; adopt what at least two support and evidence backs.
