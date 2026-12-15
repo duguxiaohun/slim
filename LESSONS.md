@@ -39,6 +39,15 @@ Antigravity headless runs abort on the first denied command (`git -C <dir> ...`,
 `echo`). Allow-list read-only tools explicitly, keep write-capable ones (`sort -o`, `awk`, `uniq`)
 out, run sandboxed, and verify `git status` of the repos afterwards.
 
+### 2026-12-15 Code pass on an uncommitted tree: synthetic baseline skews the checker's counts
+Research code tree whose recent work was never committed. Baseline = a commit object of the whole
+working tree (temporary index + commit-tree, stored under refs/slim/, branch untouched). The pass was
+correct (+14 / -696 by `git diff` of a temp index against that ref), but slim_check.py reported
+"code +3 -6820, new files 101": it diffs tracked files only, so files untracked in HEAD look deleted.
+Suggest: the checker diffs a temporary index built with `git add -A` when the ref is not an ancestor
+of HEAD, or warns that counts are unreliable. Also: dumping the protected path's outputs at full
+precision before/after (bit-identity) gave the auditor a test it could rerun.
+
 ## Absorbed (version 1.1, 2026-12-02: user request after a long audit loop)
 
 ### 2026-12-02 Audit rounds kept finding new items
